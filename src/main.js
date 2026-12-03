@@ -197,7 +197,7 @@ async function init() {
   // SUN
   // Sun THREE vector
   const sun = new THREE.Vector3();
-  let sunElevation = 120;   // updated in updateSunAndWater()
+  let sunElevation = 175;   // updated in updateSunAndWater()
   const azimuth = 180;
   let phi = THREE.MathUtils.degToRad( 90 - sunElevation);    // updated in updateSunAndWate()
   const theta = THREE.MathUtils.degToRad(azimuth );
@@ -362,7 +362,6 @@ async function init() {
     if (moving(currentPos, newPos)) {
       if (!inWater(newPos.y)) {
         if (!(walkingSound.isPlaying)) walkingSound.play(); // play sound (if not already playing) when player is on the sand and moving 
-        //DEBUG: console.log("walking noise");
       }
     }
     else {
@@ -454,8 +453,6 @@ async function init() {
     moonElevation = 180 + sunElevation;     // update moon's position
     amountWaterColorLerp = calcAmountForLerp(sunElevation, 45);    // calc amount for lerp'ing water colors
     amountSunIntenLerp = calcAmountForLerp(sunElevation, 90);
-
-    console.log("sunElevation and sunLight intensity: ", sunElevation, sunLight.intensity);   // debug 
 
     if (sunElevation >= 0 && sunElevation < 90) {    // sunrise - afternoon:
       if (sunElevation < 2) {   // sunLight.intensity linear increase from 0-2 deg and 0-2 intensity
@@ -585,7 +582,6 @@ async function init() {
       rv = lerp(slow, verySlow, amount);
     }
     
-    //console.log("sunInc: elevation, rv, amount ", elevation, rv, amount);
     return rv;
   }
 
@@ -603,7 +599,6 @@ async function init() {
 
   function lerp(a, b, amount) {
     let rv = a + amount * (b - a);
-    console.log("a b : ", a, b);
     return rv
   }
 
